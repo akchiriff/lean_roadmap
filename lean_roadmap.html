@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Lean para Desarrollo de Sistemas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 3rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #718096;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        
+        .level-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .level-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .aprendiz .level-icon {
+            background: linear-gradient(135deg, #81C784 0%, #66BB6A 100%);
+        }
+        
+        .practicante .level-icon {
+            background: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+        }
+        
+        .experto .level-icon {
+            background: linear-gradient(135deg, #FFB74D 0%, #FFA726 100%);
+        }
+        
+        .maestro .level-icon {
+            background: linear-gradient(135deg, #BA68C8 0%, #AB47BC 100%);
+        }
+        
+        .level-title h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.25rem;
+        }
+        
+        .level-title p {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        
+        .level-content {
+            border-top: 2px solid #f7fafc;
+            padding-top: 1.5rem;
+        }
+        
+        .section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2d3748;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        
+        .section li:before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .practice-box {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .practice-box ul li:before {
+            color: #667eea;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+            border: 2px solid #60a5fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .tip-box p {
+            margin: 0;
+            color: #1e3a8a;
+        }
+        
+        .tip-box .tip-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .level-card {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .footer p {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Tu Camino hacia la Maestría en Lean</h1>
+            <p>Para Desarrollo de Sistemas: desde principiante hasta experto</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterLevel('all')" id="btn-all">Todos los niveles</button>
+            <button class="filter-btn" onclick="filterLevel('aprendiz')" id="btn-aprendiz">🌱 Aprendiz</button>
+            <button class="filter-btn" onclick="filterLevel('practicante')" id="btn-practicante">📚 Practicante</button>
+            <button class="filter-btn" onclick="filterLevel('experto')" id="btn-experto">⚙️ Experto</button>
+            <button class="filter-btn" onclick="filterLevel('maestro')" id="btn-maestro">🎯 Maestro</button>
+        </div>
+
+        <div id="levels-container">
+            <!-- Nivel 1: Aprendiz -->
+            <div class="level-card aprendiz" data-level="aprendiz">
+                <div class="level-header">
+                    <div class="level-icon">🌱</div>
+                    <div class="level-title">
+                        <h3>Nivel 1: Aprendiz</h3>
+                        <p>Duración estimada: 2-4 meses</p>
+                    </div>
+                </div>
+
+                <div class="level-content">
+                    <div class="section">
+                        <div class="section-title">📖 Libros fundamentales</div>
+                        <ul>
+                            <li>"The Lean Startup" - Eric Ries</li>
+                            <li>"Lean Software Development: An Agile Toolkit" - Mary & Tom Poppendieck</li>
+                            <li>"The Phoenix Project" - Gene Kim (novela sobre DevOps/Lean)</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">🎓 Certificaciones sugeridas</div>
+                        <ul>
+                            <li>Lean IT Foundation (Axelos o similar)</li>
+                            <li>Scrum Master Certification (para entender Agile+Lean)</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-box">
+                        <div class="section-title">💼 Experiencia práctica</div>
+                        <ul>
+                            <li>Identifica desperdicios en tu proceso actual (esperas, retrabajos, reuniones innecesarias)</li>
+                            <li>Crea tu primer Value Stream Map de un proceso de desarrollo simple</li>
+                            <li>Implementa un tablero Kanban básico para tu equipo</li>
+                            <li>Mide el lead time de tus features desde idea hasta producción</li>
+                            <li>Participa en retrospectivas enfocadas en mejora continua</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nivel 2: Practicante -->
+            <div class="level-card practicante" data-level="practicante">
+                <div class="level-header">
+                    <div class="level-icon">📚</div>
+                    <div class="level-title">
+                        <h3>Nivel 2: Practicante</h3>
+                        <p>Duración estimada: 6-12 meses</p>
+                    </div>
+                </div>
+
+                <div class="level-content">
+                    <div class="section">
+                        <div class="section-title">📖 Libros para profundizar</div>
+                        <ul>
+                            <li>"Implementing Lean Software Development" - Poppendieck</li>
+                            <li>"The DevOps Handbook" - Gene Kim</li>
+                            <li>"Continuous Delivery" - Jez Humble</li>
+                            <li>"Accelerate" - Nicole Forsgren</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">🎓 Certificaciones intermedias</div>
+                        <ul>
+                            <li>Lean Six Sigma Yellow Belt o Green Belt</li>
+                            <li>SAFe Practitioner (Scaled Agile Framework)</li>
+                            <li>DevOps Foundation Certificate</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-box">
+                        <div class="section-title">💼 Experiencia práctica</div>
+                        <ul>
+                            <li>Lidera un evento Kaizen de una semana en tu equipo</li>
+                            <li>Implementa CI/CD pipeline para reducir deployment time</li>
+                            <li>Establece métricas: cycle time, deployment frequency, MTTR</li>
+                            <li>Facilita sesiones de A3 problem solving</li>
+                            <li>Crea visual management boards para el estado del proyecto</li>
+                            <li>Aplica técnicas de limitación de WIP (Work In Progress)</li>
+                            <li>Documenta un caso de éxito con datos antes/después</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nivel 3: Experto -->
+            <div class="level-card experto" data-level="experto">
+                <div class="level-header">
+                    <div class="level-icon">⚙️</div>
+                    <div class="level-title">
+                        <h3>Nivel 3: Experto</h3>
+                        <p>Duración estimada: 1-2 años</p>
+                    </div>
+                </div>
+
+                <div class="level-content">
+                    <div class="section">
+                        <div class="section-title">📖 Libros avanzados</div>
+                        <ul>
+                            <li>"This is Lean" - Niklas Modig & Pär Åhlström</li>
+                            <li>"The Goal" - Eliyahu Goldratt (Theory of Constraints)</li>
+                            <li>"Lean Enterprise" - Jez Humble, Joanne Molesky</li>
+                            <li>"Team Topologies" - Matthew Skelton</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">🎓 Certificaciones avanzadas</div>
+                        <ul>
+                            <li>Lean Six Sigma Black Belt</li>
+                            <li>SAFe Program Consultant (SPC)</li>
+                            <li>Lean IT Senior Practitioner</li>
+                            <li>Certified Scrum Professional (CSP)</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-box">
+                        <div class="section-title">💼 Experiencia práctica</div>
+                        <ul>
+                            <li>Diseña e implementa una transformación Lean en tu departamento</li>
+                            <li>Mentor de equipos en prácticas Lean/Agile</li>
+                            <li>Implementa sistemas de Continuous Improvement</li>
+                            <li>Establece DORA metrics a nivel organizacional</li>
+                            <li>Crea training programs para nuevos miembros</li>
+                            <li>Facilita Gemba walks con líderes ejecutivos</li>
+                            <li>Implementa Value Stream Management en múltiples equipos</li>
+                            <li>Publica artículos o habla en meetups sobre tus aprendizajes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nivel 4: Maestro -->
+            <div class="level-card maestro" data-level="maestro">
+                <div class="level-header">
+                    <div class="level-icon">🎯</div>
+                    <div class="level-title">
+                        <h3>Nivel 4: Maestro</h3>
+                        <p>Duración estimada: 2-5 años de experiencia continua</p>
+                    </div>
+                </div>
+
+                <div class="level-content">
+                    <div class="section">
+                        <div class="section-title">📖 Lectura de maestría</div>
+                        <ul>
+                            <li>"Toyota Kata" - Mike Rother</li>
+                            <li>"The Lean Mindset" - Mary & Tom Poppendieck</li>
+                            <li>"Learning to Scale at Speed" - Darrell Rigby</li>
+                            <li>Papers académicos sobre Lean en tecnología</li>
+                            <li>Casos de estudio de organizaciones Lean (Toyota, Spotify, Netflix)</li>
+                        </ul>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">🎓 Reconocimiento profesional</div>
+                        <ul>
+                            <li>Lean Six Sigma Master Black Belt</li>
+                            <li>SAFe Fellow o Principal Consultant</li>
+                            <li>Lean Sensei / Coach organizacional</li>
+                            <li>Speaker en conferencias internacionales</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-box">
+                        <div class="section-title">💼 Impacto y liderazgo</div>
+                        <ul>
+                            <li>Lideras transformaciones Lean a nivel empresarial multi-departamental</li>
+                            <li>Desarrollas frameworks y metodologías propias adaptadas a tu contexto</li>
+                            <li>Entrenas y certificas a otros coaches y facilitadores Lean</li>
+                            <li>Participas en consultorías externas como experto reconocido</li>
+                            <li>Publicas libros, whitepapers o investigaciones originales</li>
+                            <li>Asesoras a C-level sobre estrategia Lean</li>
+                            <li>Construyes comunidades de práctica sostenibles</li>
+                            <li>Tu trabajo genera resultados medibles y sostenibles a largo plazo</li>
+                            <li>Contribuyes al campo con innovaciones o adaptaciones significativas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-title">💡 Consejo para desarrollo de sistemas</div>
+            <p>En el mundo del desarrollo de software, Lean se enfoca en: eliminar código innecesario, reducir time-to-market, automatizar pipelines, minimizar handoffs entre equipos, y crear feedback loops rápidos. La clave está en medir constantemente y mejorar el flujo de valor desde la idea hasta producción.</p>
+        </div>
+
+        <div class="footer">
+            <p>💪 El camino hacia la maestría en Lean es un viaje de aprendizaje continuo</p>
+            <p>Cada nivel se construye sobre el anterior - toma tu tiempo y practica constantemente</p>
+        </div>
+    </div>
+
+    <script>
+        function filterLevel(level) {
+            const cards = document.querySelectorAll('.level-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Reset all buttons
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate clicked button
+            document.getElementById('btn-' + level).classList.add('active');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (level === 'all' || card.dataset.level === level) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
